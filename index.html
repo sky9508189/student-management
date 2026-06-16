@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="auth-section">
+      <div class="container">
+        <div class="auth-card" id="login-form">
+          <h1>Student Management System</h1>
+          <h2>Login</h2>
+          <input type="text" id="login-username" placeholder="Username" required>
+          <input type="password" id="login-password" placeholder="Password" required>
+          <button onclick="auth.login()" class="btn-primary">Login</button>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="auth.showRegister()">Register</a></p>
+          <p id="login-error" class="error-message"></p>
+        </div>
+
+        <div class="auth-card" id="register-form" style="display:none">
+          <h1>Student Management System</h1>
+          <h2>Register</h2>
+          <input type="text" id="reg-username" placeholder="Username" required>
+          <input type="email" id="reg-email" placeholder="Email" required>
+          <input type="password" id="reg-password" placeholder="Password" required>
+          <button onclick="auth.register()" class="btn-primary">Register</button>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="auth.showLogin()">Login</a></p>
+          <p id="register-error" class="error-message"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboard-section" style="display:none">
+      <header>
+        <div class="container header-content">
+          <h1>Student Management System</h1>
+          <div class="user-info">
+            <span id="display-user"></span>
+            <button onclick="auth.logout()" class="btn-logout">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <div class="stats-cards">
+          <div class="stat-card">
+            <h3>Total Students</h3>
+            <p id="total-students">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Passing</h3>
+            <p id="passing-count">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Failing</h3>
+            <p id="failing-count">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Avg. Marks</h3>
+            <p id="avg-marks">0</p>
+          </div>
+        </div>
+
+        <div class="actions-bar">
+          <button onclick="students.showAddForm()" class="btn-primary">+ Add Student</button>
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search by name or roll no..." oninput="students.filterStudents()">
+          </div>
+          <button onclick="students.exportCSV()" class="btn-secondary">Export CSV</button>
+        </div>
+
+        <div id="student-form" class="form-card" style="display:none">
+          <h3 id="form-title">Add Student</h3>
+          <div class="form-grid">
+            <input type="text" id="student-name" placeholder="Full Name" required>
+            <input type="text" id="student-roll" placeholder="Roll Number" required>
+            <input type="email" id="student-email" placeholder="Email" required>
+            <input type="tel" id="student-phone" placeholder="Phone Number" required>
+            <input type="number" id="student-marks" placeholder="Marks (0-100)" min="0" max="100" required>
+          </div>
+          <input type="hidden" id="edit-id" value="">
+          <div class="form-actions">
+            <button onclick="students.saveStudent()" class="btn-primary" id="form-submit-btn">Save</button>
+            <button onclick="students.hideForm()" class="btn-cancel">Cancel</button>
+          </div>
+          <p id="form-error" class="error-message"></p>
+        </div>
+
+        <div class="table-container">
+          <table id="student-table">
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Marks</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-body">
+            </tbody>
+          </table>
+          <p id="no-records" class="no-records">No students found. Add your first student!</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
